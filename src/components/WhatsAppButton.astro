@@ -1,0 +1,80 @@
+---
+const phone = '51999888777';
+const text = encodeURIComponent(
+  'Hola Casa Renovada, quiero remodelar mi hogar. ¿Me ayudan con una cotización?',
+);
+const href = `https://wa.me/${phone}?text=${text}`;
+---
+
+<a
+  class="wa-float"
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Contactar por WhatsApp"
+>
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+    <path
+      fill="#fff"
+      d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 01-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 01-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.33-.688.69-1.032 1.395-1.06 2.395v.114c-.013.715.137 1.42.485 2.05.86 1.75 2.547 3.49 4.252 4.396.844.448 2.087 1.31 3.014 1.31.847 0 2.834-.467 2.834-1.625 0-.18-.05-.366-.085-.535-.155-.84-.83-.62-1.345-.95l-.748-.475zm-3.236 8.515c-2.064 0-4.094-.55-5.873-1.59l-4.21 1.355 1.378-4.083C5.83 19.41 5.16 17.236 5.16 15c0-5.91 4.83-10.715 10.733-10.715 5.872 0 10.732 4.805 10.732 10.715 0 5.91-4.86 10.72-10.732 10.72zm0-23.005C8.766 2.715 2.444 9.024 2.444 16.78c0 2.45.642 4.842 1.862 6.96L2 32l8.51-2.735a14.34 14.34 0 005.357 1.034H15.87c7.105 0 13.34-6.31 13.34-14.067 0-3.71-1.595-7.21-4.222-9.84a13.298 13.298 0 00-9.115-3.687z"
+    ></path>
+  </svg>
+  <span class="wa-label">Chatear ahora</span>
+</a>
+
+<style>
+  .wa-float {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.3rem 0.85rem 1.1rem;
+    background: #25d366;
+    color: #fff;
+    border-radius: 999px;
+    box-shadow: 0 14px 32px -10px rgba(37, 211, 102, 0.6), 0 6px 12px rgba(0, 0, 0, 0.18);
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: 2px solid #fff;
+  }
+
+  .wa-float:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  .wa-float::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 2px solid #25d366;
+    opacity: 0.55;
+    animation: waPulse 2s ease-out infinite;
+    z-index: -1;
+  }
+
+  @keyframes waPulse {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .wa-label {
+      display: none;
+    }
+    .wa-float {
+      padding: 0.85rem;
+    }
+  }
+</style>
